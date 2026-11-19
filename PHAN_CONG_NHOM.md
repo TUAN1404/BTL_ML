@@ -20,13 +20,13 @@ Nhóm thống nhất áp dụng **Mô hình Dữ liệu Sạch Tập trung**:
 
 ---
 
-## 2. Bảng phân công tổng quát
+## 2. Bảng phân công tổng quát (Đã cân bằng khối lượng)
 
 | Thành viên | Vai trò chính | Thuật toán phụ trách | Nguồn dữ liệu sử dụng | Mảng việc chung phụ trách | Phần viết báo cáo |
 |---|---|---|---|---|---|
 | **Người 1 (A)** | **Data & Baseline Lead** | Linear Regression, Ridge / Lasso | Tự xử lý từ raw ra 4 file Train/Test và 2 file cấu hình | Cung cấp dữ liệu processed, `config_d1.py`, `config_d2.py`, script `prepare_data.py`, `check_data.py`, bộ test `tests/` | **Chương 1, 2 & 3:** Tổng quan đề tài, EDA, toàn bộ quá trình tiền xử lý, kiểm định chất lượng dữ liệu, mô hình Linear, Ridge/Lasso |
-| **Người 2 (B)** | **Tree Models & Visualization** | Decision Tree, Random Forest | Đọc trực tiếp từ `data/processed/` (`d1_train/test`, `d2_train/test`) | Viết mô-đun vẽ đồ thị (`common/plots.py`): Predicted vs Actual, Residual Plots, Overfitting Curves, Feature Importance | **Chương 4:** Cơ chế DT & RF, phân tích Overfitting của cây đơn, sức mạnh giảm phương sai của Random Forest |
-| **Người 3 (C)** | **Advanced Models & Pipeline Lead** | XGBoost / LightGBM, MLP (Neural Net) | Đọc trực tiếp từ `data/processed/` (`d1_train/test`, `d2_train/test`) | Dựng khung pipeline chung (`common/pipeline.py`), metrics (`common/metrics.py`), `main.py` tổng hợp kết quả thí nghiệm | **Chương 5, 6 & Slide:** Cơ chế XGBoost/MLP, phương pháp Tuning, bảng so sánh tổng hợp 6 mô hình, kết luận, slide thuyết trình |
+| **Người 2 (B)** | **Tree Models & Visualization Lead** | Decision Tree, Random Forest | Đọc trực tiếp từ `data/processed/` (`d1_train/test`, `d2_train/test`) | Viết mô-đun vẽ đồ thị (`common/plots.py`): Predicted vs Actual, Residual, Overfitting, Feature Importance, **SHAP plots**, **Biểu đồ so sánh 6 mô hình** | **Chương 4 & 6:** Cơ chế DT & RF, phân tích Overfitting của cây đơn, sức mạnh Ensemble RF, **Đánh giá so sánh tổng hợp 6 mô hình và Kết luận** |
+| **Người 3 (C)** | **Advanced Models & Pipeline Lead** | XGBoost / LightGBM, MLP (Neural Net) | Đọc trực tiếp từ `data/processed/` (`d1_train/test`, `d2_train/test`) | Dựng khung pipeline chung (`common/pipeline.py`), metrics (`common/metrics.py`), `main.py` tổng hợp kết quả thí nghiệm | **Chương 5:** Cơ chế MLP (Neural Net), XGBoost/LightGBM, kỹ thuật Early Stopping, phương pháp Tuning siêu tham số |
 
 ---
 
@@ -77,6 +77,9 @@ Nhóm thống nhất áp dụng **Mô hình Dữ liệu Sạch Tập trung**:
   - Đồ thị đường cong Overfitting: R² của Train vs Test theo độ sâu `max_depth`.
   - Trực quan hóa một cây nông (`max_depth = 3`) giải thích cơ chế phân nhánh.
   - Biểu đồ xếp hạng mức độ quan trọng đặc trưng (Feature Importance) từ Random Forest trên cả 2 dataset.
+  - **Biểu đồ giải thích mô hình SHAP (SHAP Summary Plot, SHAP Dependence Plot) cho XGBoost/LightGBM.**
+  - **Biểu đồ cột so sánh tổng hợp hiệu năng (R², RMSLE, MAE, MAPE, Training Time) của cả 6 mô hình trên 2 dataset.**
+- [ ] Hỗ trợ định dạng bảng kết quả tổng hợp `results/summary_comparison.csv` phục vụ Chương 6.
 
 #### Thuật toán phụ trách
 - [ ] **Thuật toán 1: Decision Tree Regressor**
@@ -111,7 +114,7 @@ Nhóm thống nhất áp dụng **Mô hình Dữ liệu Sạch Tập trung**:
   - Viết trong `common/models/neural_boost.py`.
   - Tuning: `n_estimators`, `learning_rate`, `max_depth`, `subsample`, `colsample_bytree`.
   - Early stopping trên tập validation.
-  - Phân tích độ quan trọng và tương tác đặc trưng bằng SHAP values.
+  - Tính toán giá trị SHAP (SHAP values) để Người 2 vẽ biểu đồ giải thích mô hình.
 
 ---
 
@@ -173,5 +176,5 @@ BTL/
 | **Chương 2: Đánh giá chất lượng & Tiền xử lý** | Phân tích thiếu/trùng lặp (0%), xử lý ngoại lai 33 phòng và 33 căn < 100 sqft, kỹ thuật GroupShuffleSplit chống rò rỉ, nghiệm thu 95 tests | **Người 1** | Đã hoàn tất |
 | **Chương 3: Hồi quy tuyến tính & Baseline** | Cơ chế Linear Regression, Ridge/Lasso, phân tích đa cộng tuyến (VIF), siêu tham số alpha, đánh giá R² trên 2 bộ | **Người 1** | Đang triển khai |
 | **Chương 4: Nhóm mô hình Cây (Trees)** | Cơ chế Decision Tree, Random Forest; phân tích hiện tượng Overfitting khi tăng độ sâu; vai trò của Ensemble (giảm phương sai) | **Người 2** | Chờ thực hiện |
-| **Chương 5: Nhóm mô hình Nâng cao & Boosting** | Cơ chế MLP (Mạng nơ-ron đa tầng), XGBoost/LightGBM; cơ chế Early Stopping; giải thích mô hình bằng SHAP values | **Người 3** | Chờ thực hiện |
-| **Chương 6: Đánh giá so sánh & Kết luận** | Bảng tổng hợp so sánh 6 mô hình trên 2 dataset (R², RMSLE, MAPE, MAE); thảo luận kết quả; làm Slide thuyết trình | **Người 3** *(Tổng hợp cùng cả nhóm)* | Chờ thực hiện |
+| **Chương 5: Nhóm mô hình Nâng cao & Boosting** | Cơ chế MLP (Mạng nơ-ron đa tầng), XGBoost/LightGBM; cơ chế Early Stopping; phương pháp Tuning siêu tham số | **Người 3** | Chờ thực hiện |
+| **Chương 6: Đánh giá so sánh & Kết luận** | Bảng tổng hợp đối sánh 6 mô hình trên 2 dataset (R², RMSLE, MAPE, MAE, Training time); biểu đồ so sánh; phân tích trade-off và kết luận | **Người 2** | Chờ thực hiện |
