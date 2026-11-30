@@ -45,16 +45,18 @@ Nhóm áp dụng quy trình làm việc chuẩn mực trong kỹ nghệ dữ li�
 - [x] **Đóng gói file cấu hình đặc trưng:** `d1/config_d1.py` và `d2/config_d2.py` chuẩn hóa 4 nhóm biến (`TARGET`, `NUM`, `CAT`, `ORD`).
 - [x] **Hệ thống kiểm thử tự động & Báo cáo kỹ thuật:** Viết `prepare_data.py`, `check_data.py`, bộ test 95 tests trong `tests/` và xuất báo cáo `reports/TEST_REPORT.md`, `BAO_CAO_TIEN_XU_LY_NGUOI_1.md`.
 
-#### Thuật toán phụ trách
-- [ ] **Thuật toán 1: Linear Regression (Hồi quy tuyến tính OLS - Baseline)**
+#### Thuật toán phụ trách (ĐÃ HOÀN TẤT 100% trong common/models/linear.py)
+- [x] **Thuật toán 1: Linear Regression (Hồi quy tuyến tính OLS - Baseline)**
   - Huấn luyện trên cả 2 bộ (`d1_train` và `d2_train`).
   - Áp dụng biến đổi mục tiêu $\ln(1+y)$ và chuẩn hóa biến số qua `StandardScaler`.
   - Phân tích hiện tượng đa cộng tuyến hoàn hảo giữa các biến diện tích (`sqft_above + sqft_basement = sqft_living`), tính hệ số phóng đại phương sai (VIF).
   - Đo lường $R^2$, RMSLE, MAE, MAPE (CV 5-fold và tập Test).
-- [ ] **Thuật toán 2: Ridge & Lasso Regression (Hồi quy điều quy L2 & L1)**
-  - Tinh chỉnh siêu tham số điều quy `alpha` bằng 5-fold Cross-Validation.
+- [x] **Thuật toán 2: Ridge & Lasso Regression (Hồi quy điều quy L2 & L1)**
+  - Tinh chỉnh siêu tham số điều quy `alpha` bằng 5-fold Cross-Validation (`RidgeCV`, `LassoCV`).
   - Phân tích Lasso để phát hiện các đặc trưng bị triệt tiêu hệ số về 0 (Feature Selection).
   - Đánh giá vai trò của Regularization trong việc ổn định ma trận hiệp phương sai so với Linear Regression thông thường.
+  - Xuất bảng số liệu đo lường thực nghiệm: `results/baseline_linear_results.csv`.
+- [x] **Biên soạn Báo cáo học thuật:** Hoàn thành trọn vẹn văn bản chi tiết cho **Chương 1, Chương 2 và Chương 3** tại `reports/chapters/chuong_1_2_3_tuan.md`.
 
 ---
 
@@ -128,9 +130,9 @@ Nhóm áp dụng quy trình làm việc chuẩn mực trong kỹ nghệ dữ li�
 
 | Chương trong Báo cáo | Nội dung chi tiết | Người viết chính | Trạng thái |
 |---|---|:---:|:---:|
-| **Chương 1: Giới thiệu & Khám phá dữ liệu (EDA)** | Giới thiệu bài toán dự đoán giá bất động sản, bối cảnh 2 thị trường (King County & Indian Urban), thống kê mô tả, phân tích biểu đồ phân phối giá, tương quan giữa các đặc trưng | **Tuấn** | Đã sẵn sàng |
-| **Chương 2: Đánh giá chất lượng & Tiền xử lý** | Phân tích giá trị khuyết thiếu và trùng lặp (0%), xử lý ngoại lai 33 phòng ngủ và 33 căn diện tích ảo `< 100 sqft`, kỹ thuật GroupShuffleSplit chống rò rỉ ID, kết quả nghiệm thu 95 tests | **Tuấn** | Đã hoàn tất |
-| **Chương 3: Hồi quy tuyến tính & Baseline Models** | Cơ sở toán học OLS, đa cộng tuyến hoàn hảo và VIF, cơ chế phạt L1/L2 của Ridge và Lasso, kết quả thực nghiệm R² và RMSLE của nhóm Baseline | **Tuấn** | Đang triển khai |
+| **Chương 1: Giới thiệu & Khám phá dữ liệu (EDA)** | Giới thiệu bài toán dự đoán giá bất động sản, bối cảnh 2 thị trường (King County & Indian Urban), thống kê mô tả, phân tích biểu đồ phân phối giá, tương quan giữa các đặc trưng | **Tuấn** | **Đã hoàn tất** |
+| **Chương 2: Đánh giá chất lượng & Tiền xử lý** | Phân tích giá trị khuyết thiếu và trùng lặp (0%), xử lý ngoại lai 33 phòng ngủ và 33 căn diện tích ảo `< 100 sqft`, kỹ thuật GroupShuffleSplit chống rò rỉ ID, kết quả nghiệm thu 95 tests | **Tuấn** | **Đã hoàn tất** |
+| **Chương 3: Hồi quy tuyến tính & Baseline Models** | Cơ sở toán học OLS, đa cộng tuyến hoàn hảo và VIF, cơ chế phạt L1/L2 của Ridge và Lasso, kết quả thực nghiệm R² và RMSLE của nhóm Baseline | **Tuấn** | **Đã hoàn tất** |
 | **Chương 4: Nhóm mô hình dựa trên Cây (Tree-based)** | Cơ chế thuật toán Decision Tree, hiện tượng quá khớp (Overfitting) khi tăng độ sâu; nguyên lý Ensemble Bagging của Random Forest giúp giảm phương sai; phân tích Feature Importance | **Dũng** | Chờ thực hiện |
 | **Chương 5: Nhóm mô hình Nâng cao (Boosting & Neural Net)** | Kiến trúc mạng nơ-ron đa tầng MLPRegressor, cơ chế lan truyền ngược và Loss curve; nguyên lý Gradient Boosting của XGBoost/LightGBM; kỹ thuật Early Stopping và Tuning siêu tham số | **Tùng** | Chờ thực hiện |
 | **Chương 6: Đánh giá so sánh, Phân tích sai số & Triển khai Demo** | Bảng đối sánh tổng hợp 6 mô hình trên 2 dataset (R², RMSLE, MAE, MAPE, Training time); Phân tích sai số chuyên sâu (Error Analysis); Kiến trúc và hướng dẫn sử dụng ứng dụng Streamlit Web Demo; Kết luận và hướng phát triển | **Hùng** *(Tổng hợp cùng cả nhóm)* | Chờ thực hiện |

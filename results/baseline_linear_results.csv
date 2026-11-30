@@ -1,0 +1,7 @@
+Dataset,Model,R2,RMSE,RMSLE,MAE,MAPE (%),CV R2 (mean),CV RMSLE (mean),Best Alpha
+King County (USD) (Test),Linear Regression (OLS),0.8717,133412.02,0.1855,74431.08,13.84,0.7828,0.1834,N/A
+King County (USD) (Test),Ridge Regression (L2),0.8717,133409.32,0.1855,74431.32,13.84,0.7828,0.1834,0.01833
+King County (USD) (Test),Lasso Regression (L1),0.8716,133478.56,0.1862,74716.7,13.92,0.7853,0.184,0.0001
+Indian Urban (Lakhs) (Test),Linear Regression (OLS),0.7261,78.65,0.3154,35.54,25.97,0.7551,0.3148,N/A
+Indian Urban (Lakhs) (Test),Ridge Regression (L2),0.7261,78.65,0.3154,35.54,25.97,0.7551,0.3148,0.37927
+Indian Urban (Lakhs) (Test),Lasso Regression (L1),0.7263,78.62,0.3154,35.54,25.97,0.7553,0.3148,0.00016
