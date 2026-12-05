@@ -1,7 +1,23 @@
+# Core Data & ML
 pandas
 numpy
 scikit-learn
+statsmodels
 matplotlib
 seaborn
 joblib
+
+# Advanced Models (Boosting - Member 3)
+xgboost
+lightgbm
+
+# Web Demo & Visualization (Member 4)
+streamlit
+plotly
+folium
+streamlit-folium
+pyarrow
+
+# Testing
+pytest
 
