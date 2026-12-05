@@ -1,0 +1,95 @@
+"""Unit tests for main.py orchestration, adapters, schema, and target-scale contract."""
+
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+import pytest
+from sklearn.compose import TransformedTargetRegressor
+from sklearn.dummy import DummyRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+import main
+
+
+def test_normalize_dataset_name_prevents_duplicate_test_suffix():
+    assert main.normalize_dataset_name("King County (USD)", "King County (USD)") == "King County (USD) (Test)"
+    assert main.normalize_dataset_name("King County (USD) (Test)", "King County (USD)") == "King County (USD) (Test)"
+    assert main.normalize_dataset_name("King County (USD) (Test) (Test)", "King County (USD)") == "King County (USD) (Test)"
+    assert main.normalize_dataset_name("Indian Urban (Lakhs) (Test) (Test)", "Indian Urban (Lakhs)") == "Indian Urban (Lakhs) (Test)"
+
+
+def test_adapt_training_output_supports_standard_and_list_dict():
+    df = pd.DataFrame([{"Dataset": "King County (USD)", "Model": "OLS"}])
+    pipes = {"OLS": "pipe_obj"}
+
+    out_df, out_pipes = main.adapt_training_output((df, pipes), "mod", "King County (USD)")
+    assert len(out_df) == 1
+    assert out_pipes == pipes
+
+    list_rows = [{"Dataset": "King County (USD)", "Model": "OLS"}]
+    out_df2, out_pipes2 = main.adapt_training_output(list_rows, "mod", "King County (USD)")
+    assert len(out_df2) == 1
+    assert out_pipes2 == {}
+
+    with pytest.raises(TypeError):
+        main.adapt_training_output("invalid", "mod", "King County (USD)")
+
+
+def test_normalize_results_schema_adds_nan_training_time_and_keeps_cv():
+    raw_df = pd.DataFrame(
+        [
+            {
+                "Dataset": "King County (USD) (Test) (Test)",
+                "Model": "Ridge Regression (L2)",
+                "R2": 0.87,
+                "RMSE": 133000.0,
+                "RMSLE": 0.185,
+                "MAE": 74000.0,
+                "MAPE (%)": 13.8,
+                "CV R2 (mean)": 0.78,
+            }
+        ]
+    )
+    norm_df = main.normalize_results_schema(raw_df, "King County (USD)", "common.models.linear")
+    assert list(norm_df.columns[:8]) == main.REQUIRED_COLUMNS
+    assert "CV R2 (mean)" in norm_df.columns
+    assert norm_df.loc[0, "Dataset"] == "King County (USD) (Test)"
+    assert pd.isna(norm_df.loc[0, "Training Time (s)"])
+
+
+def test_ensure_target_scale_contract_wraps_once_and_predicts_original_scale():
+    rng = np.random.default_rng(42)
+    X = pd.DataFrame({"x1": rng.normal(0, 1, size=20)})
+    y = np.exp(2.0 + 0.5 * X["x1"].to_numpy()) + 10.0
+    df_train = pd.concat([X, pd.Series(y, name="price")], axis=1)
+
+    spec = {"num_cols": ["x1"], "cat_cols": [], "ord_dict": {}, "target_col": "price"}
+
+    raw_pipe = Pipeline([("scaler", StandardScaler()), ("reg", DummyRegressor(strategy="mean"))])
+    raw_pipe.fit(X, np.log1p(y))
+
+    wrapped = main.ensure_target_scale_contract(raw_pipe, df_train, spec)
+    assert isinstance(wrapped, TransformedTargetRegressor)
+    preds = wrapped.predict(X.iloc[:3])
+    assert np.all(preds > 10.0)
+
+    # Already wrapped should not be double-wrapped
+    same_obj = main.ensure_target_scale_contract(wrapped, df_train, spec)
+    assert same_obj is wrapped
+    assert not isinstance(same_obj.regressor_, TransformedTargetRegressor)
+
+
+def test_default_mode_fails_when_required_modules_missing(monkeypatch):
+    monkeypatch.setattr(
+        main,
+        "discover_model_modules",
+        lambda: ([], [{"key": "trees", "module_path": "common.models.trees", "label": "Trees", "reason": "missing"}]),
+    )
+    assert main.main([]) == 1
