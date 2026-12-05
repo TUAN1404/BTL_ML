@@ -1,0 +1,156 @@
+{
+  "d1": {
+    "dataset": "King County (USD)",
+    "best_curve_depth": 10,
+    "dt_best_params": {
+      "criterion": "squared_error",
+      "max_depth": 15,
+      "min_samples_leaf": 20,
+      "min_samples_split": 5
+    },
+    "rf_best_params": {
+      "n_estimators": 300,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "max_depth": 20
+    },
+    "cv_r2_folds": {
+      "Decision Tree (Unconstrained)": [
+        0.6998,
+        0.7596,
+        0.7525,
+        0.7528,
+        0.759
+      ],
+      "Decision Tree (Tuned)": [
+        0.7483,
+        0.8287,
+        0.7902,
+        0.7697,
+        0.7976
+      ],
+      "Random Forest (Tuned)": [
+        0.8407,
+        0.8706,
+        0.8594,
+        0.8511,
+        0.8864
+      ]
+    },
+    "cv_rmsle_folds": {
+      "Decision Tree (Unconstrained)": [
+        0.2488,
+        0.2543,
+        0.2553,
+        0.2588,
+        0.2516
+      ],
+      "Decision Tree (Tuned)": [
+        0.2153,
+        0.208,
+        0.2139,
+        0.2185,
+        0.2173
+      ],
+      "Random Forest (Tuned)": [
+        0.1741,
+        0.1719,
+        0.1728,
+        0.1812,
+        0.1722
+      ]
+    },
+    "tree_diagnostics": {
+      "Decision Tree (Unconstrained)": {
+        "actual_depth": 40,
+        "num_leaves": 16855
+      },
+      "Decision Tree (Tuned)": {
+        "actual_depth": 15,
+        "num_leaves": 639
+      },
+      "Random Forest (Tuned)": {
+        "n_estimators": 300,
+        "mean_depth": 20.0,
+        "mean_leaves": 4308.9
+      }
+    }
+  },
+  "d2": {
+    "dataset": "Indian Urban (Lakhs)",
+    "best_curve_depth": 8,
+    "dt_best_params": {
+      "criterion": "squared_error",
+      "max_depth": 12,
+      "min_samples_leaf": 20,
+      "min_samples_split": 5
+    },
+    "rf_best_params": {
+      "n_estimators": 120,
+      "min_samples_leaf": 8,
+      "max_features": 0.5,
+      "max_depth": 15
+    },
+    "cv_r2_folds": {
+      "Decision Tree (Unconstrained)": [
+        0.5416,
+        0.5281,
+        0.585,
+        0.4846,
+        0.5224
+      ],
+      "Decision Tree (Tuned)": [
+        0.7654,
+        0.772,
+        0.7852,
+        0.7465,
+        0.774
+      ],
+      "Random Forest (Tuned)": [
+        0.7822,
+        0.7862,
+        0.8047,
+        0.765,
+        0.7954
+      ]
+    },
+    "cv_rmsle_folds": {
+      "Decision Tree (Unconstrained)": [
+        0.4282,
+        0.4345,
+        0.4296,
+        0.434,
+        0.4328
+      ],
+      "Decision Tree (Tuned)": [
+        0.321,
+        0.3224,
+        0.3141,
+        0.3169,
+        0.3248
+      ],
+      "Random Forest (Tuned)": [
+        0.2998,
+        0.2998,
+        0.292,
+        0.2938,
+        0.3014
+      ]
+    },
+    "tree_diagnostics": {
+      "Decision Tree (Unconstrained)": {
+        "actual_depth": 38,
+        "num_leaves": 63939
+      },
+      "Decision Tree (Tuned)": {
+        "actual_depth": 12,
+        "num_leaves": 1058
+      },
+      "Random Forest (Tuned)": {
+        "n_estimators": 120,
+        "mean_depth": 15.0,
+        "mean_leaves": 2427.7
+      }
+    }
+  }
+}
