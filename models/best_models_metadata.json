@@ -1,0 +1,24 @@
+{
+  "d1": {
+    "dataset": "King County (USD) (Test)",
+    "model_name": "Random Forest (Tuned)",
+    "filename": "d1_best_pipeline.pkl",
+    "R2": 0.8765,
+    "RMSE": 130900.7,
+    "RMSLE": 0.1778,
+    "MAE": 69924.12,
+    "MAPE (%)": 12.61,
+    "target_scale_contract": "TransformedTargetRegressor(log1p/expm1)"
+  },
+  "d2": {
+    "dataset": "Indian Urban (Lakhs) (Test)",
+    "model_name": "Random Forest (Tuned)",
+    "filename": "d2_best_pipeline.pkl",
+    "R2": 0.7563,
+    "RMSE": 74.18,
+    "RMSLE": 0.2984,
+    "MAE": 33.17,
+    "MAPE (%)": 24.29,
+    "target_scale_contract": "TransformedTargetRegressor(log1p/expm1)"
+  }
+}

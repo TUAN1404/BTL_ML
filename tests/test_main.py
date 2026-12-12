@@ -93,3 +93,65 @@ def test_default_mode_fails_when_required_modules_missing(monkeypatch):
         lambda: ([], [{"key": "trees", "module_path": "common.models.trees", "label": "Trees", "reason": "missing"}]),
     )
     assert main.main([]) == 1
+
+
+def test_adapt_training_output_supports_trees_5_tuple():
+    df = pd.DataFrame([{"Dataset": "King County (USD) (Test)", "Model": "Random Forest (Tuned)"}])
+    pipes = {"Random Forest (Tuned)": "rf_pipe"}
+    raw_output = (df, pd.DataFrame(), pd.DataFrame(), pipes, {"meta": 1})
+
+    out_df, out_pipes = main.adapt_training_output(raw_output, "common.models.trees", "King County (USD)")
+    assert len(out_df) == 1
+    assert out_pipes == pipes
+
+
+def test_invoke_training_function_adapts_standard_and_extended_signatures():
+    seen = {}
+
+    def standard_fn(df_train, df_test, num_cols, cat_cols, ord_dict, target_col, dataset_name):
+        seen["standard"] = dataset_name
+        return "ok"
+
+    def extended_fn(
+        df_train,
+        df_test,
+        num_cols,
+        cat_cols,
+        ord_dict,
+        target_col,
+        dataset_name,
+        short_tag,
+        unit_label,
+        scale_factor,
+        figures_dir,
+        rf_n_iter=14,
+    ):
+        seen["extended"] = (dataset_name, short_tag, unit_label, scale_factor, figures_dir, rf_n_iter)
+        return "ok"
+
+    spec = main.DATASET_SPECS[0]
+    dummy_df = pd.DataFrame()
+    assert main.invoke_training_function(standard_fn, dummy_df, dummy_df, spec, "figs") == "ok"
+    assert seen["standard"] == "King County (USD)"
+
+    assert main.invoke_training_function(extended_fn, dummy_df, dummy_df, spec, "figs") == "ok"
+    assert seen["extended"] == ("King County (USD)", "d1", "Nghìn USD", 1000.0, "figs", 14)
+
+
+def test_try_generate_plots_calls_metric_and_save_path(monkeypatch, tmp_path):
+    calls = []
+
+    class DummyPlots:
+        @staticmethod
+        def plot_model_comparison(results_df, metric="R2", save_path=None):
+            calls.append((metric, save_path))
+
+    monkeypatch.setattr(main.importlib, "import_module", lambda name: DummyPlots())
+    monkeypatch.setattr(main, "ROOT_DIR", str(tmp_path))
+
+    df = pd.DataFrame([{"Dataset": "D1", "Model": "M1", "R2": 0.9, "RMSLE": 0.1}])
+    main.try_generate_plots(df)
+
+    assert len(calls) == 2
+    assert calls[0][0] == "R2" and calls[0][1].endswith("summary_comparison_r2.png")
+    assert calls[1][0] == "RMSLE" and calls[1][1].endswith("summary_comparison_rmsle.png")

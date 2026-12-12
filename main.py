@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import inspect
+import json
 import os
 import re
 import sys
@@ -54,6 +56,10 @@ DATASET_SPECS = [
         "ord_dict": ORD_D1,
         "target_col": TARGET_D1,
         "best_model_filename": "d1_best_pipeline.pkl",
+        "short_tag": "d1",
+        "unit_label": "Nghìn USD",
+        "scale_factor": 1000.0,
+        "rf_n_iter": 14,
     },
     {
         "key": "d2",
@@ -66,6 +72,10 @@ DATASET_SPECS = [
         "ord_dict": ORD_D2,
         "target_col": TARGET_D2,
         "best_model_filename": "d2_best_pipeline.pkl",
+        "short_tag": "d2",
+        "unit_label": "Lakhs INR",
+        "scale_factor": 1.0,
+        "rf_n_iter": 12,
     },
 ]
 
@@ -155,6 +165,22 @@ def discover_model_modules() -> tuple[list[dict[str, Any]], list[dict[str, str]]
     return available, unavailable
 
 
+def _coerce_results_df(raw_results: Any, module_path: str, dataset_name: str) -> pd.DataFrame:
+    """Convert raw results (DataFrame or list[dict]) into a DataFrame copy."""
+    if isinstance(raw_results, list):
+        if not all(isinstance(item, dict) for item in raw_results):
+            raise TypeError(
+                f"{module_path} ({dataset_name}) returned a list with non-dict items."
+            )
+        return pd.DataFrame(raw_results)
+    if isinstance(raw_results, pd.DataFrame):
+        return raw_results.copy()
+    raise TypeError(
+        f"{module_path} ({dataset_name}) returned invalid results type: "
+        f"{type(raw_results).__name__}"
+    )
+
+
 def adapt_training_output(
     raw_output: Any,
     module_path: str,
@@ -163,23 +189,22 @@ def adapt_training_output(
     """Normalize module return value into (results_df, trained_pipelines)."""
     if isinstance(raw_output, tuple) and len(raw_output) == 2:
         raw_results, raw_pipelines = raw_output
-        if isinstance(raw_results, list):
-            if not all(isinstance(item, dict) for item in raw_results):
-                raise TypeError(
-                    f"{module_path} ({dataset_name}) returned a list with non-dict items."
-                )
-            results_df = pd.DataFrame(raw_results)
-        elif isinstance(raw_results, pd.DataFrame):
-            results_df = raw_results.copy()
-        else:
-            raise TypeError(
-                f"{module_path} ({dataset_name}) returned invalid results type: "
-                f"{type(raw_results).__name__}"
-            )
-
+        results_df = _coerce_results_df(raw_results, module_path, dataset_name)
         if not isinstance(raw_pipelines, dict):
             raise TypeError(
                 f"{module_path} ({dataset_name}) returned invalid trained_pipelines type: "
+                f"{type(raw_pipelines).__name__}"
+            )
+        return results_df, dict(raw_pipelines)
+
+    # Support 5-tuple from common/models/trees.py:
+    # (results_df, curve_df, imp_agg_df, trained_pipelines, meta)
+    if isinstance(raw_output, tuple) and len(raw_output) == 5:
+        raw_results, _, _, raw_pipelines, _ = raw_output
+        results_df = _coerce_results_df(raw_results, module_path, dataset_name)
+        if not isinstance(raw_pipelines, dict):
+            raise TypeError(
+                f"{module_path} ({dataset_name}) returned invalid trained_pipelines type at index 3: "
                 f"{type(raw_pipelines).__name__}"
             )
         return results_df, dict(raw_pipelines)
@@ -193,8 +218,40 @@ def adapt_training_output(
 
     raise TypeError(
         f"{module_path} ({dataset_name}) returned unsupported output structure: "
-        f"{type(raw_output).__name__}. Expected (results_df, trained_pipelines) or list[dict]."
+        f"{type(raw_output).__name__}. Expected (results_df, trained_pipelines), "
+        "5-tuple, or list[dict]."
     )
+
+
+def invoke_training_function(
+    train_fn: Any,
+    df_train: pd.DataFrame,
+    df_test: pd.DataFrame,
+    ds_spec: dict[str, Any],
+    figures_dir: str,
+) -> Any:
+    """Invoke a model module's training function, adapting extra metadata parameters if required."""
+    base_args = (
+        df_train,
+        df_test,
+        ds_spec["num_cols"],
+        ds_spec["cat_cols"],
+        ds_spec["ord_dict"],
+        ds_spec["target_col"],
+        ds_spec["name"],
+    )
+    sig = inspect.signature(train_fn)
+    optional_pool = {
+        "short_tag": ds_spec["short_tag"],
+        "unit_label": ds_spec["unit_label"],
+        "scale_factor": ds_spec["scale_factor"],
+        "figures_dir": figures_dir,
+        "rf_n_iter": ds_spec["rf_n_iter"],
+    }
+    extra_kwargs = {
+        k: v for k, v in optional_pool.items() if k in sig.parameters
+    }
+    return train_fn(*base_args, **extra_kwargs)
 
 
 def normalize_results_schema(
@@ -291,6 +348,7 @@ def save_best_models(
     """Select the lowest-RMSLE valid pipeline per dataset and save to models/."""
     models_dir = os.path.join(ROOT_DIR, "models")
     os.makedirs(models_dir, exist_ok=True)
+    metadata: dict[str, dict[str, Any]] = {}
 
     for spec in DATASET_SPECS:
         canonical_name = spec["canonical_test_name"]
@@ -316,7 +374,7 @@ def save_best_models(
             continue
 
         best_row = valid_rows.sort_values("RMSLE_num", ascending=True).iloc[0]
-        best_model_name = best_row["Model"]
+        best_model_name = str(best_row["Model"])
         best_rmsle = float(best_row["RMSLE_num"])
         raw_pipeline = ds_pipelines[best_model_name]
 
@@ -344,10 +402,27 @@ def save_best_models(
 
         out_path = os.path.join(models_dir, spec["best_model_filename"])
         joblib.dump(contract_pipeline, out_path)
+        metadata[spec["key"]] = {
+            "dataset": canonical_name,
+            "model_name": best_model_name,
+            "filename": spec["best_model_filename"],
+            "R2": float(best_row["R2"]),
+            "RMSE": float(best_row["RMSE"]),
+            "RMSLE": best_rmsle,
+            "MAE": float(best_row["MAE"]),
+            "MAPE (%)": float(best_row["MAPE (%)"]),
+            "target_scale_contract": "TransformedTargetRegressor(log1p/expm1)",
+        }
         print(
             f"[SAVED] Best model for {canonical_name}: '{best_model_name}' "
             f"(RMSLE={best_rmsle:.4f}) -> {out_path}"
         )
+
+    if metadata:
+        meta_path = os.path.join(models_dir, "best_models_metadata.json")
+        with open(meta_path, "w", encoding="utf-8") as fh:
+            json.dump(metadata, fh, indent=2, ensure_ascii=False)
+        print(f"[SAVED] Best model metadata -> {meta_path}")
 
 
 def try_generate_plots(summary_df: pd.DataFrame) -> None:
@@ -361,7 +436,16 @@ def try_generate_plots(summary_df: pd.DataFrame) -> None:
 
     figures_dir = os.path.join(ROOT_DIR, "results", "figures")
     os.makedirs(figures_dir, exist_ok=True)
-    plot_fn(summary_df, save_dir=figures_dir)
+    for metric, filename in [
+        ("R2", "summary_comparison_r2.png"),
+        ("RMSLE", "summary_comparison_rmsle.png"),
+    ]:
+        save_path = os.path.join(figures_dir, filename)
+        try:
+            plot_fn(summary_df, metric=metric, save_path=save_path)
+        except (TypeError, ValueError, AttributeError) as exc:
+            print(f"[WARNING] Failed to generate {filename}: {exc}")
+            return
     print(f"[OK] Generated comparison plots in: {figures_dir}")
 
 
@@ -404,6 +488,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     loaded_data = load_datasets()
+    figures_dir = os.path.join(ROOT_DIR, "results", "figures")
+    os.makedirs(figures_dir, exist_ok=True)
     all_frames: list[pd.DataFrame] = []
     pipelines_by_dataset: dict[str, dict[str, Any]] = {spec["key"]: {} for spec in DATASET_SPECS}
 
@@ -416,14 +502,8 @@ def main(argv: list[str] | None = None) -> int:
             df_train = loaded_data[ds_spec["key"]]["train"]
             df_test = loaded_data[ds_spec["key"]]["test"]
             try:
-                raw_output = train_fn(
-                    df_train,
-                    df_test,
-                    ds_spec["num_cols"],
-                    ds_spec["cat_cols"],
-                    ds_spec["ord_dict"],
-                    ds_spec["target_col"],
-                    ds_spec["name"],
+                raw_output = invoke_training_function(
+                    train_fn, df_train, df_test, ds_spec, figures_dir
                 )
             except Exception as exc:
                 raise RuntimeError(
