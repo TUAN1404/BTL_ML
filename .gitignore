@@ -16,3 +16,6 @@ __pycache__/
 env/
 venv/
 
+# Kế hoạch cá nhân (không commit)
+task/
+

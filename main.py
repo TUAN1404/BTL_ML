@@ -16,6 +16,9 @@ import re
 import sys
 from typing import Any
 
+# Đặt backend Agg trước khi bất kỳ module nào import matplotlib/pyplot (tránh lỗi TkAgg trên Windows)
+os.environ.setdefault("MPLBACKEND", "Agg")
+
 import joblib
 import numpy as np
 import pandas as pd

@@ -5,9 +5,9 @@ King County (USD) (Test),Lasso Regression (L1),0.8716,133478.56,0.1862,74716.7,1
 Indian Urban (Lakhs) (Test),Linear Regression (OLS),0.7261,78.65,0.3154,35.54,25.97,,0.7551,0.3148,N/A,,,,
 Indian Urban (Lakhs) (Test),Ridge Regression (L2),0.7261,78.65,0.3154,35.54,25.97,,0.7551,0.3148,0.37927,,,,
 Indian Urban (Lakhs) (Test),Lasso Regression (L1),0.7263,78.62,0.3154,35.54,25.97,,0.7553,0.3148,0.00016,,,,
-King County (USD) (Test),Decision Tree (Unconstrained),0.7745,176888.23,0.2497,99620.94,18.21,0.44,0.7447,0.2538,,1.0,0.0227,0.0034,"{""max_depth"": null}"
-King County (USD) (Test),Decision Tree (Tuned),0.7871,171865.86,0.2206,91987.5,16.27,0.33,0.7869,0.2146,,0.8443,0.027,0.0037,"{""criterion"": ""squared_error"", ""max_depth"": 15, ""min_samples_leaf"": 20, ""min_samples_split"": 5}"
-King County (USD) (Test),Random Forest (Tuned),0.8765,130900.7,0.1778,69924.12,12.61,5.06,0.8616,0.1744,,0.9673,0.0158,0.0035,"{""n_estimators"": 300, ""min_samples_leaf"": 2, ""max_features"": 0.7, ""max_depth"": 20}"
-Indian Urban (Lakhs) (Test),Decision Tree (Unconstrained),0.5532,100.45,0.4302,48.0,36.44,0.7,0.5323,0.4318,,1.0,0.0324,0.0025,"{""max_depth"": null}"
-Indian Urban (Lakhs) (Test),Decision Tree (Tuned),0.7386,76.83,0.3188,35.33,26.02,0.44,0.7686,0.3198,,0.8049,0.0128,0.0038,"{""criterion"": ""squared_error"", ""max_depth"": 12, ""min_samples_leaf"": 20, ""min_samples_split"": 5}"
-Indian Urban (Lakhs) (Test),Random Forest (Tuned),0.7563,74.18,0.2984,33.17,24.29,1.9,0.7867,0.2974,,0.8349,0.0133,0.0037,"{""n_estimators"": 120, ""min_samples_leaf"": 8, ""max_features"": 0.5, ""max_depth"": 15}"
+King County (USD) (Test),Decision Tree (Unconstrained),0.7745,176888.23,0.2497,99620.94,18.21,0.35,0.7447,0.2538,,1.0,0.0227,0.0034,"{""max_depth"": null}"
+King County (USD) (Test),Decision Tree (Tuned),0.7871,171865.86,0.2206,91987.5,16.27,0.22,0.7869,0.2146,,0.8443,0.027,0.0037,"{""criterion"": ""squared_error"", ""max_depth"": 15, ""min_samples_leaf"": 20, ""min_samples_split"": 5}"
+King County (USD) (Test),Random Forest (Tuned),0.8765,130900.7,0.1778,69924.12,12.61,5.85,0.8616,0.1744,,0.9673,0.0158,0.0035,"{""n_estimators"": 300, ""min_samples_leaf"": 2, ""max_features"": 0.7, ""max_depth"": 20}"
+Indian Urban (Lakhs) (Test),Decision Tree (Unconstrained),0.5532,100.45,0.4302,48.0,36.44,1.02,0.5323,0.4318,,1.0,0.0324,0.0025,"{""max_depth"": null}"
+Indian Urban (Lakhs) (Test),Decision Tree (Tuned),0.7386,76.83,0.3188,35.33,26.02,0.68,0.7686,0.3198,,0.8049,0.0128,0.0038,"{""criterion"": ""squared_error"", ""max_depth"": 12, ""min_samples_leaf"": 20, ""min_samples_split"": 5}"
+Indian Urban (Lakhs) (Test),Random Forest (Tuned),0.7563,74.18,0.2984,33.17,24.29,3.95,0.7867,0.2974,,0.8349,0.0133,0.0037,"{""n_estimators"": 120, ""min_samples_leaf"": 8, ""max_features"": 0.5, ""max_depth"": 15}"

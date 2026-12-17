@@ -40,8 +40,10 @@ Nguồn dữ liệu: `scripts/error_analysis.py --model-source pkl` (xuất `res
 
 ### 6.2.1. Top 5 mẫu có sai số tuyệt đối (`Abs_Error`) và sai số phần trăm (`Pct_Error (%)`) lớn nhất
 
-- **King County (`d1_test.csv`):** `[Placeholder — chèn bảng Top 5 từ results/d1_top5_errors.csv sau T-03, định danh bằng test_row_index]`
-- **Indian Urban (`d2_test.csv`):** `[Placeholder — chèn bảng Top 5 từ results/d2_top5_errors.csv sau T-03, định danh bằng test_row_index]`
+Tiêu chí chọn Top 5 chính được sắp xếp theo `Abs_Error` giảm dần (lưu tại `results/d1_top5_errors.csv` và `results/d2_top5_errors.csv`), đồng thời bổ sung bảng Top 5 theo `Pct_Error (%)` giảm dần để đánh giá sai số tương đối ở phân khúc giá thấp/trung bình:
+
+- **King County (`d1_test.csv`):** `[Placeholder — chèn bảng Top 5 theo Abs_Error từ results/d1_top5_errors.csv và bảng Top 5 theo Pct_Error (%) sau T-03, định danh bằng test_row_index]`
+- **Indian Urban (`d2_test.csv`):** `[Placeholder — chèn bảng Top 5 theo Abs_Error từ results/d2_top5_errors.csv và bảng Top 5 theo Pct_Error (%) sau T-03, định danh bằng test_row_index]`
 
 ### 6.2.2. Thống kê sai số theo 4 phân khúc giá (Quartiles Q1–Q4)
 
@@ -49,14 +51,16 @@ Nguồn dữ liệu: `scripts/error_analysis.py --model-source pkl` (xuất `res
 
 ### 6.2.3. Phân tích nguyên nhân sai số (Tách biệt bằng chứng dữ liệu vs giả thuyết)
 
-1. **Nguyên nhân quan sát trực tiếp từ dữ liệu (Bằng chứng định lượng):**
-   - **Phân phối lệch phải (Heavy-tailed) ở phân khúc siêu sang (Q4):** Mật độ mẫu huấn luyện thưa tại các căn nhà có giá trị cực trị (`waterfront = 1`, `grade >= 11`, `sqft_living` rất lớn ở D1; hoặc bất động sản diện tích lớn ở D2).
+Theo phân công tại `PHAN_CONG_NHOM.md`, các nguyên nhân sai số được phân tích theo 4 nhóm cụ thể (diện tích dị biệt, siêu sang, lỗi nhập liệu thực tế, thiếu thông tin khu vực), tách biệt rạch ròi giữa **Bằng chứng từ dữ liệu** và **Giả thuyết**:
+
+1. **Bằng chứng từ dữ liệu (Quan sát định lượng trực tiếp trên `d1_test.csv`, `d2_test.csv`):**
+   - **(1) Nhà có diện tích dị biệt & (2) Phân khúc siêu sang (Q4 — Heavy-tailed):** Mật độ mẫu huấn luyện thưa tại các căn nhà có giá trị cực trị (`waterfront = 1`, `grade >= 11`, `sqft_living` rất lớn ở D1; hoặc bất động sản diện tích lớn ở D2).
    - **Hiệu ứng khuếch đại khi nghịch đảo $\exp(\hat{z}) - 1$:** Một sai lệch nhỏ trên không gian $\log(1 + y)$ (`Log_Error`) khi biến đổi ngược về thang gốc sẽ tạo ra `Abs_Error` lớn hơn đáng kể ở phân khúc giá cao.
-   - **Các điểm dữ liệu biên / dị biệt:** Các mẫu biên có mặt trong tập Test như `house_age = -1`, `bedrooms = 0`, `bathrooms = 0` ở D1 hoặc sai lệch tương quan diện tích ở D2.
+   - **(3) Lỗi nhập liệu thực tế / các điểm dữ liệu biên:** Các mẫu biên có mặt trong tập Test như `house_age = -1`, `bedrooms = 0`, `bathrooms = 0` ở D1 hoặc sai lệch tương quan diện tích (`Super_Area_SqFt` vs `Carpet_Area_SqFt`) ở D2.
    - `[Placeholder — T-07]:` Bổ sung các số liệu trích trực tiếp từ `d1_top5_errors.csv` và `d2_top5_errors.csv` để minh họa từng trường hợp.
 
 2. **Giả thuyết về yếu tố ẩn (Unobserved Heterogeneity — nêu rõ là giả thuyết):**
-   - Các đặc tính không có mặt trong tập thuộc tính đầu vào như: hướng nhà, vị trí mặt tiền đường lớn, chất lượng nội thất thực tế, tình trạng pháp lý hoặc các đợt cải tạo chưa phản ánh vào biến `renovated`.
+   - **(4) Thiếu thông tin khu vực và thuộc tính phi cấu trúc:** Các đặc tính không có mặt trong tập thuộc tính đầu vào như: hướng nhà, vị trí mặt tiền đường lớn, khoảng cách tới tiện ích xung quanh (POI), chất lượng nội thất thực tế, tình trạng pháp lý hoặc các đợt cải tạo mới chưa phản ánh vào biến `renovated`.
 
 ---
 
@@ -97,7 +101,14 @@ Luồng xử lý một yêu cầu dự đoán trong `app.py` gồm 5 bước chu
   - _King County:_ Bản đồ vị trí căn nhà tại `(lat, long)` bằng `plotly.express.scatter_map` (có fallback sang `st.map` khi mất kết nối mạng).
   - _Indian Urban:_ Biểu đồ histogram phân phối giá của cùng cặp `(City, Property_Type)` từ `d2_clean.csv` (được cache bằng `@st.cache_data`) kèm đường thẳng đứng đánh dấu mức giá dự đoán.
 
-### 6.3.3. Minh họa giao diện Web Demo
+### 6.3.3. Hướng dẫn sử dụng ứng dụng
+
+1. **Chọn thị trường bất động sản:** Trên thanh điều hướng bên trái (Sidebar), chọn `King County (Mỹ - USD)` hoặc `Indian Urban (Ấn Độ - INR Lakhs)`. Kiểm tra trạng thái mô hình đang nạp (mô hình `.pkl` tốt nhất hoặc `[Chế độ Fallback - Baseline]`) cùng các chỉ số `R²`, `RMSLE`, `MAPE (%)` tham chiếu.
+2. **Tải mẫu ngẫu nhiên (`Random Sample`):** Nhấn nút **"Tải nhà mẫu ngẫu nhiên từ Test"** để điền tự động toàn bộ thông số của một căn nhà thực tế từ tập kiểm thử (`d1_test.csv` hoặc `d2_test.csv`), đồng thời hiển thị **Giá thực tế** để đối chiếu ngay với giá dự đoán.
+3. **Nhập thông số thủ công:** Điều chỉnh các trường về diện tích, số phòng, năm xây dựng/tuổi nhà, chất lượng và vị trí (`zipcode`, `lat`, `long` hoặc `City`, `Property_Type`, `Locality_Type`). Chú ý các cảnh báo mềm (`st.warning`) nếu nhập tổ hợp diện tích/tầng bất hợp lý.
+4. **Đọc kết quả và khoảng dự đoán:** Nhấn nút dự đoán để xem mức giá ước lượng trên thang gốc (`$ USD` hoặc `₹ Lakhs`), độ lệch so với giá thực tế (nếu dùng Random Sample), khoảng dự đoán ước lượng `exp(log1p(y_pred) ± 1.96 * RMSLE) - 1`, cùng bản đồ vị trí (D1) hoặc biểu đồ phân phối giá cùng phân khúc (D2).
+
+### 6.3.4. Minh họa giao diện Web Demo
 
 - `[Placeholder: ảnh chụp màn hình app.py trên thị trường King County (USD)]`
 - `[Placeholder: ảnh chụp màn hình app.py trên thị trường Indian Urban (INR Lakhs)]`

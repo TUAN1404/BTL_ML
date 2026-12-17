@@ -155,3 +155,19 @@ def test_try_generate_plots_calls_metric_and_save_path(monkeypatch, tmp_path):
     assert len(calls) == 2
     assert calls[0][0] == "R2" and calls[0][1].endswith("summary_comparison_r2.png")
     assert calls[1][0] == "RMSLE" and calls[1][1].endswith("summary_comparison_rmsle.png")
+
+
+def test_importing_main_sets_mplbackend_agg():
+    import subprocess
+
+    env = os.environ.copy()
+    env.pop("MPLBACKEND", None)
+    proc = subprocess.run(
+        [sys.executable, "-c", "import os, main; print(os.environ.get('MPLBACKEND'))"],
+        cwd=ROOT_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert proc.stdout.strip() == "Agg"
