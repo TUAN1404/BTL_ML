@@ -12,15 +12,35 @@ Nguồn dữ liệu duy nhất: `results/summary_comparison.csv` (xuất từ `m
 
 #### Bộ 1: King County House Sales (`King County (USD) (Test)`)
 
-| Model                                                                                     | R²  | RMSE (USD) | RMSLE | MAE (USD) | MAPE (%) | Training Time (s) | CV R² (mean) | CV RMSLE (mean) |
-| ----------------------------------------------------------------------------------------- | --- | ---------- | ----- | --------- | -------- | ----------------- | ------------ | --------------- |
-| `[Placeholder: điền toàn bộ dòng King County từ results/summary_comparison.csv sau T-03]` | —   | —          | —     | —         | —        | —                 | —            | —               |
+<!-- AUTO:COMP_D1_START -->
+| Model | R² | RMSE (USD) | RMSLE | MAE (USD) | MAPE (%) | Training Time (s) | CV R² (mean) | CV RMSLE (mean) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linear Regression (OLS) | 0.8717 | 133,412.02 | 0.1855 | 74,431.08 | 13.84 | NaN | 0.7828 | 0.1834 |
+| Ridge Regression (L2) | 0.8717 | 133,409.32 | 0.1855 | 74,431.32 | 13.84 | NaN | 0.7828 | 0.1834 |
+| Lasso Regression (L1) | 0.8716 | 133,478.56 | 0.1862 | 74,716.70 | 13.92 | NaN | 0.7853 | 0.1840 |
+| Decision Tree (Unconstrained) | 0.7745 | 176,888.23 | 0.2497 | 99,620.94 | 18.21 | 0.32 | 0.7447 | 0.2538 |
+| Decision Tree (Tuned) | 0.7871 | 171,865.86 | 0.2206 | 91,987.50 | 16.27 | 0.22 | 0.7869 | 0.2146 |
+| Random Forest (Tuned) | 0.8765 | 130,900.70 | 0.1778 | 69,924.12 | 12.61 | 15.53 | 0.8616 | 0.1744 |
+| MLPRegressor (Tuned) | 0.8835 | 127,148.67 | 0.1806 | 71,851.96 | 13.39 | 14.20 | 0.7667 | 0.1881 |
+| XGBoost (Tuned) | 0.9133 | 109,711.51 | 0.1599 | 60,995.00 | 11.44 | 2.72 | 0.8964 | 0.1584 |
+| LightGBM (Tuned) | 0.9103 | 111,567.41 | 0.1605 | 61,398.70 | 11.52 | 1.38 | 0.8983 | 0.1586 |
+<!-- AUTO:COMP_D1_END --> —   | —          | —     | —         | —        | —                 | —            | —               |
 
 #### Bộ 2: Indian Urban Housing (`Indian Urban (Lakhs) (Test)`)
 
-| Model                                                                                      | R²  | RMSE (Lakhs) | RMSLE | MAE (Lakhs) | MAPE (%) | Training Time (s) | CV R² (mean) | CV RMSLE (mean) |
-| ------------------------------------------------------------------------------------------ | --- | ------------ | ----- | ----------- | -------- | ----------------- | ------------ | --------------- |
-| `[Placeholder: điền toàn bộ dòng Indian Urban từ results/summary_comparison.csv sau T-03]` | —   | —            | —     | —           | —        | —                 | —            | —               |
+<!-- AUTO:COMP_D2_START -->
+| Model | R² | RMSE (Lakhs) | RMSLE | MAE (Lakhs) | MAPE (%) | Training Time (s) | CV R² (mean) | CV RMSLE (mean) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linear Regression (OLS) | 0.7261 | 78.65 | 0.3154 | 35.54 | 25.97 | NaN | 0.7551 | 0.3148 |
+| Ridge Regression (L2) | 0.7261 | 78.65 | 0.3154 | 35.54 | 25.97 | NaN | 0.7551 | 0.3148 |
+| Lasso Regression (L1) | 0.7263 | 78.62 | 0.3154 | 35.54 | 25.97 | NaN | 0.7553 | 0.3148 |
+| Decision Tree (Unconstrained) | 0.5532 | 100.45 | 0.4302 | 48.00 | 36.44 | 0.89 | 0.5323 | 0.4318 |
+| Decision Tree (Tuned) | 0.7386 | 76.83 | 0.3188 | 35.33 | 26.02 | 0.62 | 0.7686 | 0.3198 |
+| Random Forest (Tuned) | 0.7563 | 74.18 | 0.2984 | 33.17 | 24.29 | 10.45 | 0.7867 | 0.2974 |
+| MLPRegressor (Tuned) | 0.7635 | 73.08 | 0.2933 | 32.66 | 23.74 | 26.37 | 0.7911 | 0.2932 |
+| XGBoost (Tuned) | 0.7626 | 73.22 | 0.2928 | 32.62 | 23.80 | 7.82 | 0.7942 | 0.2912 |
+| LightGBM (Tuned) | 0.7619 | 73.33 | 0.2927 | 32.60 | 23.79 | 2.56 | 0.7939 | 0.2913 |
+<!-- AUTO:COMP_D2_END --> —   | —            | —     | —           | —        | —                 | —            | —               |
 
 ### 6.1.2. Biểu đồ đối sánh trực quan
 
@@ -42,12 +62,70 @@ Nguồn dữ liệu: `scripts/error_analysis.py --model-source pkl` (xuất `res
 
 Tiêu chí chọn Top 5 chính được sắp xếp theo `Abs_Error` giảm dần (lưu tại `results/d1_top5_errors.csv` và `results/d2_top5_errors.csv`), đồng thời bổ sung bảng Top 5 theo `Pct_Error (%)` giảm dần để đánh giá sai số tương đối ở phân khúc giá thấp/trung bình:
 
-- **King County (`d1_test.csv`):** `[Placeholder — chèn bảng Top 5 theo Abs_Error từ results/d1_top5_errors.csv và bảng Top 5 theo Pct_Error (%) sau T-03, định danh bằng test_row_index]`
-- **Indian Urban (`d2_test.csv`):** `[Placeholder — chèn bảng Top 5 theo Abs_Error từ results/d2_top5_errors.csv và bảng Top 5 theo Pct_Error (%) sau T-03, định danh bằng test_row_index]`
+<!-- AUTO:TOP5_D1_START -->
+**Top 5 theo `Abs_Error` giảm dần (`results/d1_top5_errors.csv`):**
+
+| test_row_index | bedrooms | bathrooms | sqft_living | grade | y_true | y_pred | Residual | Abs_Error | Pct_Error (%) | Log_Error |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4214 | 5.0 | 6.0 | 7120.0 | 12.0 | 900,000.00 | 2,718,613.25 | -1,818,613.25 | 1,818,613.25 | 202.07 | 1.1055 |
+| 146 | 3.0 | 2.5 | 3930.0 | 8.0 | 3,070,000.00 | 1,627,509.00 | 1,442,491.00 | 1,442,491.00 | 46.99 | 0.6346 |
+| 3345 | 4.0 | 3.75 | 4475.0 | 12.0 | 2,574,000.00 | 3,806,546.25 | -1,232,546.25 | 1,232,546.25 | 47.88 | 0.3913 |
+| 2824 | 3.0 | 2.25 | 3230.0 | 9.0 | 2,110,000.00 | 1,060,018.00 | 1,049,982.00 | 1,049,982.00 | 49.76 | 0.6884 |
+| 1303 | 6.0 | 4.75 | 5480.0 | 11.0 | 3,650,000.00 | 4,489,830.00 | -839,830.00 | 839,830.00 | 23.01 | 0.2071 |
+
+**Top 5 theo `Pct_Error (%)` giảm dần (trong nhóm Top 5 `Abs_Error`):**
+
+| test_row_index | bedrooms | bathrooms | sqft_living | grade | y_true | y_pred | Residual | Abs_Error | Pct_Error (%) | Log_Error |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4214 | 5.0 | 6.0 | 7120.0 | 12.0 | 900,000.00 | 2,718,613.25 | -1,818,613.25 | 1,818,613.25 | 202.07 | 1.1055 |
+| 2824 | 3.0 | 2.25 | 3230.0 | 9.0 | 2,110,000.00 | 1,060,018.00 | 1,049,982.00 | 1,049,982.00 | 49.76 | 0.6884 |
+| 3345 | 4.0 | 3.75 | 4475.0 | 12.0 | 2,574,000.00 | 3,806,546.25 | -1,232,546.25 | 1,232,546.25 | 47.88 | 0.3913 |
+| 146 | 3.0 | 2.5 | 3930.0 | 8.0 | 3,070,000.00 | 1,627,509.00 | 1,442,491.00 | 1,442,491.00 | 46.99 | 0.6346 |
+| 1303 | 6.0 | 4.75 | 5480.0 | 11.0 | 3,650,000.00 | 4,489,830.00 | -839,830.00 | 839,830.00 | 23.01 | 0.2071 |
+<!-- AUTO:TOP5_D1_END -->
+<!-- AUTO:TOP5_D2_START -->
+**Top 5 theo `Abs_Error` giảm dần (`results/d2_top5_errors.csv`):**
+
+| test_row_index | City | Property_Type | BHK | Super_Area_SqFt | y_true | y_pred | Residual | Abs_Error | Pct_Error (%) | Log_Error |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8030 | Mumbai | Builder Floor | 1 | 3277.7 | 3,334.92 | 845.98 | 2,488.94 | 2,488.94 | 74.63 | 1.3708 |
+| 10412 | Mumbai | Villa | 2 | 2821.13 | 3,216.46 | 972.60 | 2,243.86 | 2,243.86 | 69.76 | 1.1953 |
+| 14596 | Delhi | Villa | 2 | 2533.38 | 2,066.85 | 512.73 | 1,554.12 | 1,554.12 | 75.19 | 1.3926 |
+| 10267 | Mumbai | Apartment | 2 | 2032.83 | 2,147.29 | 606.28 | 1,541.01 | 1,541.01 | 71.77 | 1.2634 |
+| 854 | Delhi | Apartment | 3 | 1685.26 | 1,950.03 | 424.46 | 1,525.58 | 1,525.58 | 78.23 | 1.5230 |
+
+**Top 5 theo `Pct_Error (%)` giảm dần (trong nhóm Top 5 `Abs_Error`):**
+
+| test_row_index | City | Property_Type | BHK | Super_Area_SqFt | y_true | y_pred | Residual | Abs_Error | Pct_Error (%) | Log_Error |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 854 | Delhi | Apartment | 3 | 1685.26 | 1,950.03 | 424.46 | 1,525.58 | 1,525.58 | 78.23 | 1.5230 |
+| 14596 | Delhi | Villa | 2 | 2533.38 | 2,066.85 | 512.73 | 1,554.12 | 1,554.12 | 75.19 | 1.3926 |
+| 8030 | Mumbai | Builder Floor | 1 | 3277.7 | 3,334.92 | 845.98 | 2,488.94 | 2,488.94 | 74.63 | 1.3708 |
+| 10267 | Mumbai | Apartment | 2 | 2032.83 | 2,147.29 | 606.28 | 1,541.01 | 1,541.01 | 71.77 | 1.2634 |
+| 10412 | Mumbai | Villa | 2 | 2821.13 | 3,216.46 | 972.60 | 2,243.86 | 2,243.86 | 69.76 | 1.1953 |
+<!-- AUTO:TOP5_D2_END -->
 
 ### 6.2.2. Thống kê sai số theo 4 phân khúc giá (Quartiles Q1–Q4)
 
-- `[Placeholder — chèn bảng 4 phân khúc giá (Thấp Q1, Trung bình Q2, Cao Q3, Siêu sang Q4) với các chỉ số count, MAE, RMSE, MAPE (%), RMSLE cho cả D1 và D2 sau T-03]`
+<!-- AUTO:SEG_START -->
+**King County (`d1_segment_errors.csv`)**
+
+| Segment | count | y_true_min | y_true_max | MAE | RMSE | MAPE (%) | RMSLE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Thấp (Q1) | 1094 | 78,000.00 | 320,000.00 | 34,156.25 | 50,245.93 | 15.16 | 0.1975 |
+| Trung bình (Q2) | 1088 | 320,600.00 | 450,000.00 | 38,247.69 | 57,388.36 | 9.96 | 0.1380 |
+| Cao (Q3) | 1088 | 452,000.00 | 650,000.00 | 49,589.45 | 69,032.36 | 9.12 | 0.1332 |
+| Siêu sang (Q4) | 1051 | 651,000.00 | 5,110,800.00 | 124,287.03 | 196,254.59 | 11.48 | 0.1627 |
+
+**Indian Urban (`d2_segment_errors.csv`)**
+
+| Segment | count | y_true_min | y_true_max | MAE | RMSE | MAPE (%) | RMSLE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Thấp (Q1) | 3999 | 5.32 | 53.90 | 9.89 | 13.19 | 29.15 | 0.2980 |
+| Trung bình (Q2) | 3998 | 53.91 | 95.98 | 17.37 | 23.01 | 23.77 | 0.2736 |
+| Cao (Q3) | 3998 | 95.99 | 175.67 | 27.38 | 35.82 | 20.95 | 0.2620 |
+| Siêu sang (Q4) | 3999 | 175.73 | 3,334.92 | 75.77 | 139.71 | 21.27 | 0.3322 |
+<!-- AUTO:SEG_END -->
 
 ### 6.2.3. Phân tích nguyên nhân sai số (Tách biệt bằng chứng dữ liệu vs giả thuyết)
 
