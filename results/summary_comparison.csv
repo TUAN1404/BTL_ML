@@ -1,10 +1,10 @@
 Dataset,Model,R2,RMSE,RMSLE,MAE,MAPE (%),Training Time (s),CV R2 (mean),CV RMSLE (mean),Best Alpha,Train R2,CV R2 (std),CV RMSLE (std),Best Params
-King County (USD) (Test),Linear Regression (OLS),0.8717,133412.02,0.1855,74431.08,13.84,,0.7828,0.1834,N/A,,,,
-King County (USD) (Test),Ridge Regression (L2),0.8717,133409.32,0.1855,74431.32,13.84,,0.7828,0.1834,0.01833,,,,
-King County (USD) (Test),Lasso Regression (L1),0.8716,133478.56,0.1862,74716.7,13.92,,0.7853,0.184,0.0001,,,,
-Indian Urban (Lakhs) (Test),Linear Regression (OLS),0.7261,78.65,0.3154,35.54,25.97,,0.7551,0.3148,N/A,,,,
-Indian Urban (Lakhs) (Test),Ridge Regression (L2),0.7261,78.65,0.3154,35.54,25.97,,0.7551,0.3148,0.37927,,,,
-Indian Urban (Lakhs) (Test),Lasso Regression (L1),0.7263,78.62,0.3154,35.54,25.97,,0.7553,0.3148,0.00016,,,,
+King County (USD) (Test),Linear Regression (OLS),0.8717,133412.02,0.1855,74431.08,13.84,0.13,0.7828,0.1834,N/A,,,,
+King County (USD) (Test),Ridge Regression (L2),0.8717,133409.32,0.1855,74431.32,13.84,2.75,0.7828,0.1834,0.01833,,,,
+King County (USD) (Test),Lasso Regression (L1),0.8716,133478.56,0.1862,74716.7,13.92,57.02,0.7853,0.184,0.0001,,,,
+Indian Urban (Lakhs) (Test),Linear Regression (OLS),0.7261,78.65,0.3154,35.54,25.97,0.32,0.7551,0.3148,N/A,,,,
+Indian Urban (Lakhs) (Test),Ridge Regression (L2),0.7261,78.65,0.3154,35.54,25.97,4.7,0.7551,0.3148,0.37927,,,,
+Indian Urban (Lakhs) (Test),Lasso Regression (L1),0.7263,78.62,0.3154,35.54,25.97,2.09,0.7553,0.3148,0.00016,,,,
 King County (USD) (Test),Decision Tree (Unconstrained),0.7745,176888.23,0.2497,99620.94,18.21,0.32,0.7447,0.2538,,1.0,0.0227,0.0034,"{""max_depth"": null}"
 King County (USD) (Test),Decision Tree (Tuned),0.7871,171865.86,0.2206,91987.5,16.27,0.22,0.7869,0.2146,,0.8443,0.027,0.0037,"{""criterion"": ""squared_error"", ""max_depth"": 15, ""min_samples_leaf"": 20, ""min_samples_split"": 5}"
 King County (USD) (Test),Random Forest (Tuned),0.8765,130900.7,0.1778,69924.12,12.61,15.53,0.8616,0.1744,,0.9673,0.0158,0.0035,"{""n_estimators"": 300, ""min_samples_leaf"": 2, ""max_features"": 0.7, ""max_depth"": 20}"

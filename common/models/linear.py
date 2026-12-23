@@ -9,6 +9,7 @@ File: common/models/linear.py
 
 import os
 import sys
+import time
 import warnings
 import numpy as np
 import pandas as pd
@@ -121,6 +122,7 @@ def train_and_eval_linear_models(df_train, df_test, num_cols, cat_cols, ord_dict
             cv=5,
             max_iter=5000,
             random_state=42,
+            n_jobs=-1,
         ),
     }
 
@@ -157,12 +159,15 @@ def train_and_eval_linear_models(df_train, df_test, num_cols, cat_cols, ord_dict
             cv_rmsle_scores.append(m_val["RMSLE"])
 
         # 2. Huấn luyện toàn bộ trên Train set và đánh giá trên Test set
+        t0 = time.perf_counter()
         pipeline.fit(X_train, np.log1p(y_train))
+        train_time = time.perf_counter() - t0
         y_test_pred = np.expm1(pipeline.predict(X_test))
 
         test_metrics = calculate_metrics(
             y_test, y_test_pred, model_name=m_name, dataset_name=f"{dataset_name} (Test)"
         )
+        test_metrics["Training Time (s)"] = round(float(train_time), 2)
         test_metrics["CV R2 (mean)"] = round(float(np.mean(cv_r2_scores)), 4)
         test_metrics["CV RMSLE (mean)"] = round(float(np.mean(cv_rmsle_scores)), 4)
 

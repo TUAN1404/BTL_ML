@@ -15,9 +15,9 @@ Nguồn dữ liệu duy nhất: `results/summary_comparison.csv` (xuất từ `m
 <!-- AUTO:COMP_D1_START -->
 | Model | R² | RMSE (USD) | RMSLE | MAE (USD) | MAPE (%) | Training Time (s) | CV R² (mean) | CV RMSLE (mean) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Linear Regression (OLS) | 0.8717 | 133,412.02 | 0.1855 | 74,431.08 | 13.84 | NaN | 0.7828 | 0.1834 |
-| Ridge Regression (L2) | 0.8717 | 133,409.32 | 0.1855 | 74,431.32 | 13.84 | NaN | 0.7828 | 0.1834 |
-| Lasso Regression (L1) | 0.8716 | 133,478.56 | 0.1862 | 74,716.70 | 13.92 | NaN | 0.7853 | 0.1840 |
+| Linear Regression (OLS) | 0.8717 | 133,412.02 | 0.1855 | 74,431.08 | 13.84 | 0.13 | 0.7828 | 0.1834 |
+| Ridge Regression (L2) | 0.8717 | 133,409.32 | 0.1855 | 74,431.32 | 13.84 | 2.75 | 0.7828 | 0.1834 |
+| Lasso Regression (L1) | 0.8716 | 133,478.56 | 0.1862 | 74,716.70 | 13.92 | 57.02 | 0.7853 | 0.1840 |
 | Decision Tree (Unconstrained) | 0.7745 | 176,888.23 | 0.2497 | 99,620.94 | 18.21 | 0.32 | 0.7447 | 0.2538 |
 | Decision Tree (Tuned) | 0.7871 | 171,865.86 | 0.2206 | 91,987.50 | 16.27 | 0.22 | 0.7869 | 0.2146 |
 | Random Forest (Tuned) | 0.8765 | 130,900.70 | 0.1778 | 69,924.12 | 12.61 | 15.53 | 0.8616 | 0.1744 |
@@ -31,9 +31,9 @@ Nguồn dữ liệu duy nhất: `results/summary_comparison.csv` (xuất từ `m
 <!-- AUTO:COMP_D2_START -->
 | Model | R² | RMSE (Lakhs) | RMSLE | MAE (Lakhs) | MAPE (%) | Training Time (s) | CV R² (mean) | CV RMSLE (mean) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Linear Regression (OLS) | 0.7261 | 78.65 | 0.3154 | 35.54 | 25.97 | NaN | 0.7551 | 0.3148 |
-| Ridge Regression (L2) | 0.7261 | 78.65 | 0.3154 | 35.54 | 25.97 | NaN | 0.7551 | 0.3148 |
-| Lasso Regression (L1) | 0.7263 | 78.62 | 0.3154 | 35.54 | 25.97 | NaN | 0.7553 | 0.3148 |
+| Linear Regression (OLS) | 0.7261 | 78.65 | 0.3154 | 35.54 | 25.97 | 0.32 | 0.7551 | 0.3148 |
+| Ridge Regression (L2) | 0.7261 | 78.65 | 0.3154 | 35.54 | 25.97 | 4.70 | 0.7551 | 0.3148 |
+| Lasso Regression (L1) | 0.7263 | 78.62 | 0.3154 | 35.54 | 25.97 | 2.09 | 0.7553 | 0.3148 |
 | Decision Tree (Unconstrained) | 0.5532 | 100.45 | 0.4302 | 48.00 | 36.44 | 0.89 | 0.5323 | 0.4318 |
 | Decision Tree (Tuned) | 0.7386 | 76.83 | 0.3188 | 35.33 | 26.02 | 0.62 | 0.7686 | 0.3198 |
 | Random Forest (Tuned) | 0.7563 | 74.18 | 0.2984 | 33.17 | 24.29 | 10.45 | 0.7867 | 0.2974 |

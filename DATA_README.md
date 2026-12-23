@@ -8,10 +8,10 @@ Tài liệu mô tả 4 tập dữ liệu đã làm sạch sơ bộ tại thư m�
 
 | File | Số dòng | Số cột | Cột mục tiêu (Target) | Ý nghĩa |
 |---|---:|---:|:---:|---|
-| [`d1_train.csv`](file:///d:/Desktop/PTIT/Năm%204/MH/BTL/data/processed/d1_train.csv) | **17,291** | **22** | `price` (USD) | Tập huấn luyện & Cross-Validation Bộ 1 (King County) |
-| [`d1_test.csv`](file:///d:/Desktop/PTIT/Năm%204/MH/BTL/data/processed/d1_test.csv)   | **4,321**  | **22** | `price` (USD) | Tập kiểm thử đánh giá cuối cùng Bộ 1 |
-| [`d2_train.csv`](file:///d:/Desktop/PTIT/Năm%204/MH/BTL/data/processed/d2_train.csv) | **63,973** | **17** | `Price_INR_Lakhs` | Tập huấn luyện & Cross-Validation Bộ 2 (Indian Urban) |
-| [`d2_test.csv`](file:///d:/Desktop/PTIT/Năm%204/MH/BTL/data/processed/d2_test.csv)   | **15,994** | **17** | `Price_INR_Lakhs` | Tập kiểm thử đánh giá cuối cùng Bộ 2 |
+| [`d1_train.csv`](data/processed/d1_train.csv) | **17,291** | **22** | `price` (USD) | Tập huấn luyện & Cross-Validation Bộ 1 (King County) |
+| [`d1_test.csv`](data/processed/d1_test.csv)   | **4,321**  | **22** | `price` (USD) | Tập kiểm thử đánh giá cuối cùng Bộ 1 |
+| [`d2_train.csv`](data/processed/d2_train.csv) | **63,973** | **17** | `Price_INR_Lakhs` | Tập huấn luyện & Cross-Validation Bộ 2 (Indian Urban) |
+| [`d2_test.csv`](data/processed/d2_test.csv)   | **15,994** | **17** | `Price_INR_Lakhs` | Tập kiểm thử đánh giá cuối cùng Bộ 2 |
 
 ---
 

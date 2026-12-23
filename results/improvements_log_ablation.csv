@@ -1,0 +1,5 @@
+Dataset,Model,R2,RMSE,RMSLE,MAE,MAPE (%),Negative Predictions,Training Time (s)
+King County (USD),Ridge (Không Log),0.8129,161141.6,0.809,98368.87,20.3,16,0.22
+King County (USD),Ridge (Có Log1p),0.8717,133409.32,0.1855,74431.32,13.84,0,0.16
+Indian Urban (Lakhs),Ridge (Không Log),0.6337,90.95,1.1339,49.8,60.93,1521,0.42
+Indian Urban (Lakhs),Ridge (Có Log1p),0.7261,78.65,0.3154,35.54,25.97,0,0.37

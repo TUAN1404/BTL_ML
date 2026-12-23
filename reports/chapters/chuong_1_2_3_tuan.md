@@ -48,10 +48,10 @@ Bảng thống kê mô tả cho thấy sự phân hóa cực kỳ sâu sắc gi�
   * Giá bán trung bình: $\$540,088$ (độ lệch chuẩn: $\$367,127$).
   * Giá thấp nhất: $\$75,000$ $\rightarrow$ Giá cao nhất: $\$7,700,000$ (gấp hơn 100 lần).
   * Diện tích sàn `sqft_living` dao động từ $290\text{ sqft}$ đến $13,540\text{ sqft}$.
-* **Bộ 2 (Indian Urban):**
-  * Giá bán trung bình: $118.57\text{ Lakhs}$ (độ lệch chuẩn: $155.19\text{ Lakhs}$).
-  * Giá thấp nhất: $2.77\text{ Lakhs}$ $\rightarrow$ Giá cao nhất: $4,000.00\text{ Lakhs}$.
-  * Diện tích xây dựng `Super_Area_SqFt` dao động từ $100\text{ sqft}$ đến $4,500\text{ sqft}$.
+* **Bộ 2 (Indian Urban - trên tập đã làm sạch `d2_clean.csv`):**
+  * Giá bán trung bình: $142.67\text{ Lakhs}$ (độ lệch chuẩn: $147.25\text{ Lakhs}$).
+  * Giá thấp nhất: $2.77\text{ Lakhs}$ $\rightarrow$ Giá cao nhất: $3,334.92\text{ Lakhs}$.
+  * Diện tích xây dựng `Super_Area_SqFt` dao động từ $100.99\text{ sqft}$ đến $4,502.97\text{ sqft}$ (trung bình $1,410.07\text{ sqft}$).
 
 ### 1.3.2. Hiện tượng phân phối lệch phải (Right-Skewed Distribution)
 Biểu đồ phân phối tần suất (Histogram & KDE) của biến mục tiêu `price` và `Price_INR_Lakhs` đều thể hiện hiện tượng **lệch phải cực kỳ nghiêm trọng (Right-skewed, hệ số bất đối xứng $\text{Skewness} > 3.5$)**:
@@ -75,7 +75,7 @@ $$z = \ln(1 + y) \iff y = \exp(z) - 1$$
 Ma trận tương quan Pearson ($r$) cho thấy các quy luật định giá bất động sản nổi bật:
 1. **Yếu tố diện tích sàn sinh hoạt là động lực chính:** 
    * Ở King County, `sqft_living` có hệ số tương quan với giá cao nhất ($r = 0.70$). Tiếp theo là cấp bậc chất lượng thiết kế/vật liệu `grade` ($r = 0.67$), diện tích phần nổi `sqft_above` ($r = 0.61$) và số phòng tắm `bathrooms` ($r = 0.53$).
-   * Ở Indian Urban, diện tích xây dựng `Super_Area_SqFt` ($r = 0.72$) và diện tích lọt lòng `Carpet_Area_SqFt` ($r = 0.71$) chi phối áp đảo giá trị căn hộ.
+   * Ở Indian Urban (`d2_clean.csv`), diện tích xây dựng `Super_Area_SqFt` ($r = 0.63$) và diện tích lọt lòng `Carpet_Area_SqFt` ($r = 0.62$) là hai biến định lượng tương quan mạnh nhất với giá căn hộ; đồng thời hai biến diện tích này tương quan gần như tuyệt đối với nhau ($r = 0.98$).
 2. **Yếu tố vị trí địa lý:**
    * Tọa độ vĩ độ (`lat`) ở King County tương quan thuận rõ rệt ($r = 0.31$), phản ánh xu hướng giá nhà tăng mạnh khi tiến về phía Bắc (khu vực trung tâm kinh tế Seattle và vùng lân cận hồ Washington).
    * Tại Ấn Độ, giá nhà phân hóa mạnh theo thành phố (`City`), các siêu đô thị như Mumbai và Delhi có mức giá trên mỗi mét vuông cao hơn gấp 3-4 lần so với các thành phố như Jaipur hay Kolkata.
@@ -115,7 +115,7 @@ Nhóm tiến hành trích xuất các biến kỹ thuật nội tại theo từn
 1. **Phân rã thời gian:** Phân rã chuỗi thời gian `date` (định dạng `%Y%m%dT000000`) thành hai biến số: năm giao dịch (`sale_year`) và tháng giao dịch (`sale_month`).
 2. **Tuổi của bất động sản (`house_age`):**
    $$\text{house\_age} = \text{sale\_year} - \text{yr\_built}$$
-   *Ghi nhận đặc thù miền:* Phát hiện 12 bản ghi có $\text{house\_age} = -1$ (do căn nhà được ký hợp đồng mua bán vào năm 2014 nhưng năm hoàn công xây dựng là 2015 - nhà bán trên giấy / pre-construction). Nhóm xử lý đưa về mức $0$ năm tuổi thông qua $\max(0, \text{house\_age})$.
+   *Ghi nhận đặc thù miền:* Phát hiện 12 bản ghi có $\text{house\_age} = -1$ (do căn nhà được ký hợp đồng mua bán vào năm 2014 nhưng năm hoàn công xây dựng là 2015 - nhà bán trên giấy / pre-construction). Nhóm giữ nguyên giá trị `-1` trong tập dữ liệu đã chốt (`d1_clean.csv`, `d1_train.csv`, `d1_test.csv`) nhằm bảo toàn tín hiệu giao dịch mua bán trước hoàn công và đảm bảo tính nhất quán tuyệt đối giữa dữ liệu và mã nguồn tiền xử lý.
 3. **Cờ cải tạo nhị phân (`renovated`):** Biến `yr_renovated` gốc chứa hơn $95\%$ giá trị $0$ (nhà chưa từng cải tạo). Nhóm chuyển đổi thành biến cờ nhị phân: $\text{renovated} = 1$ nếu $\text{yr\_renovated} > 0$, ngược lại bằng $0$. Cột `yr_renovated` và `date` sau đó được loại bỏ để tránh dư thừa dữ liệu.
 
 ---
@@ -148,7 +148,7 @@ graph TD
 
 ## 2.5. Kiểm định độc lập và Nghiệm thu chất lượng dữ liệu
 
-Toàn bộ $4$ file dữ liệu processed (`d1_train`, `d1_test`, `d2_train`, `d2_test`) đã vượt qua hệ thống kiểm thử tự động **95 ca kiểm thử độc lập (`pytest`)** với tỷ lệ đạt $100\%$:
+Toàn bộ $4$ file dữ liệu processed (`d1_train`, `d1_test`, `d2_train`, `d2_test`) đã vượt qua hệ thống kiểm thử tự động trong thư mục `tests/` (`pytest`) với tỷ lệ đạt $100\%$:
 1. **Tính tái lập tuyệt đối (Reproducibility):** Xóa toàn bộ file và chạy lại quy trình 3 lần độc lập, mã băm SHA-256 của cả 4 file trùng khớp từng bit (ví dụ: `d1_train.csv` luôn đạt SHA-256: `e73642c34d48dcc0ad88eddb58fc4f7357a790cf5bf7f21c1913714b6241b5c8`).
 2. **Khớp nối cấu hình (`config_d1.py`, `config_d2.py`):** $100\%$ các cột thuộc 4 nhóm `TARGET`, `NUM`, `CAT`, `ORD` không bị bỏ sót hoặc phân nhóm trùng.
 3. **Độ phủ danh mục (Category Coverage):** Biến `zipcode` ở Bộ 1 có đủ $70/70$ mã unique ở cả Train và Test; biến `City` ở Bộ 2 có đủ $10/10$ thành phố; không phát sinh bất kỳ nhãn lạ nào ở tập Test.
@@ -177,10 +177,11 @@ Trong đó $R_j^2$ là hệ số xác định khi hồi quy đặc trưng $x_j$ 
 | **Bộ 1 (King County)** | `sqft_living` | **$\infty$ (inf)** | Rất cao | Phụ thuộc tuyến tính hoàn hảo: |
 | | `sqft_above` | **$\infty$ (inf)** | Rất cao | $\text{sqft\_living} = \text{sqft\_above} + \text{sqft\_basement}$ |
 | | `sqft_basement` | **$\infty$ (inf)** | Rất cao | Ma trận $X^T X$ bị suy biến toán học ($\det \approx 0$). |
+| | `yr_built`, `sale_year`, `house_age` | **$\infty$ (inf)** | Rất cao | Phụ thuộc tuyến tính hoàn hảo: $\text{house\_age} = \text{sale\_year} - \text{yr\_built}$. |
 | | `grade` | $149.29$ | Rất cao | Tương quan rất mạnh với diện tích nhà. |
 | | `bathrooms` | $28.58$ | Rất cao | Tương quan cao với số phòng ngủ và diện tích. |
 | **Bộ 2 (Indian Urban)** | `Super_Area_SqFt` | **$173.66$** | Rất cao | Hai biến cùng phản ánh diện tích căn hộ, |
-| | `Carpet_Area_SqFt` | **$169.02$** | Rất cao | hệ số tương quan tuyến tính $r > 0.95$. |
+| | `Carpet_Area_SqFt` | **$169.02$** | Rất cao | hệ số tương quan tuyến tính $r = 0.98$. |
 | | `Bathrooms` | $50.21$ | Rất cao | Tương quan cao với quy mô phòng (`BHK`). |
 | | `BHK` | $42.14$ | Rất cao | |
 
@@ -221,25 +222,25 @@ $$\mathcal{L}_{\text{Lasso}}(\beta) = \frac{1}{2N}\sum_{i=1}^N \left(z_i - \beta
 
 ## 3.4. Kết quả thực nghiệm và Thiết lập mốc cơ sở (Baseline Performance)
 
-Toàn bộ 3 mô hình OLS, Ridge và Lasso được huấn luyện và đánh giá thực nghiệm bằng mã nguồn độc lập [common/models/linear.py](file:///d:/Desktop/PTIT/N%C4%83m%204/MH/BTL/common/models/linear.py). Các chỉ số được đo lường trên không gian giá trị gốc (USD đối với King County, Lakhs đối với Indian Urban):
+Toàn bộ 3 mô hình OLS, Ridge và Lasso được huấn luyện và đánh giá thực nghiệm bằng mã nguồn độc lập `common/models/linear.py`. Các chỉ số được đo lường trên không gian giá trị gốc (USD đối với King County, Lakhs đối với Indian Urban):
 
 ### Bảng số liệu thực nghiệm tổng hợp:
 
-| Bộ dữ liệu | Mô hình triển khai | Siêu tham số $\alpha^*$ | 5-Fold CV $R^2$ | 5-Fold CV RMSLE | Test $R^2$ | Test RMSLE | Test MAE | Test MAPE (%) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **King County** | **Linear Regression (OLS)** | N/A | $0.7828$ | $0.1834$ | **$0.8717$** | **$0.1855$** | $\$74,431.08$ | $13.84\%$ |
-| *(Mỹ - USD)* | **Ridge Regression (L2)** | $0.01833$ | $0.7828$ | $0.1834$ | **$0.8717$** | **$0.1855$** | $\$74,431.32$ | $13.84\%$ |
-| | **Lasso Regression (L1)** | $0.00010$ | $0.7853$ | $0.1840$ | **$0.8716$** | **$0.1862$** | $\$74,716.70$ | $13.92\%$ |
-| **Indian Urban** | **Linear Regression (OLS)** | N/A | $0.7551$ | $0.3148$ | **$0.7261$** | **$0.3154$** | $35.54\text{ L}$ | $25.97\%$ |
-| *(Ấn Độ - Lakhs)*| **Ridge Regression (L2)** | $0.37927$ | $0.7551$ | $0.3148$ | **$0.7261$** | **$0.3154$** | $35.54\text{ L}$ | $25.97\%$ |
-| | **Lasso Regression (L1)** | $0.00016$ | $0.7553$ | $0.3148$ | **$0.7263$** | **$0.3154$** | $35.54\text{ L}$ | $25.97\%$ |
+| Bộ dữ liệu | Mô hình triển khai | Siêu tham số $\alpha^*$ | 5-Fold CV $R^2$ | 5-Fold CV RMSLE | Test $R^2$ | Test RMSE | Test RMSLE | Test MAE | Test MAPE (%) | Training Time (s) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **King County** | **Linear Regression (OLS)** | N/A | $0.7828$ | $0.1834$ | **$0.8717$** | $\$133,412.02$ | **$0.1855$** | $\$74,431.08$ | $13.84\%$ | $0.13\text{s}$ |
+| *(Mỹ - USD)* | **Ridge Regression (L2)** | $0.01833$ | $0.7828$ | $0.1834$ | **$0.8717$** | $\$133,409.32$ | **$0.1855$** | $\$74,431.32$ | $13.84\%$ | $2.75\text{s}$ |
+| | **Lasso Regression (L1)** | $0.00010$ | $0.7853$ | $0.1840$ | **$0.8716$** | $\$133,478.56$ | **$0.1862$** | $\$74,716.70$ | $13.92\%$ | $57.02\text{s}$ |
+| **Indian Urban** | **Linear Regression (OLS)** | N/A | $0.7551$ | $0.3148$ | **$0.7261$** | $78.65\text{ L}$ | **$0.3154$** | $35.54\text{ L}$ | $25.97\%$ | $0.32\text{s}$ |
+| *(Ấn Độ - Lakhs)*| **Ridge Regression (L2)** | $0.37927$ | $0.7551$ | $0.3148$ | **$0.7261$** | $78.65\text{ L}$ | **$0.3154$** | $35.54\text{ L}$ | $25.97\%$ | $4.70\text{s}$ |
+| | **Lasso Regression (L1)** | $0.00016$ | $0.7553$ | $0.3148$ | **$0.7263$** | $78.62\text{ L}$ | **$0.3154$** | $35.54\text{ L}$ | $25.97\%$ | $2.09\text{s}$ |
 
 ---
 
 ### Phân tích và Nhận xét kết quả nhóm Baseline:
-1. **Hiệu năng ấn tượng của mô hình tuyến tính có biến đổi Log:**
-   * Trên Bộ 1 (King County), nhóm mô hình tuyến tính đạt hệ số xác định kiểm thử **$R^2 = 0.8717$** và chỉ số sai số logarit trung bình **$\text{RMSLE} = 0.1855$**, sai số phần trăm tuyệt đối trung bình **$\text{MAPE} = 13.84\%$**. Đây là mức hiệu năng rất cao đối với mô hình hồi quy tham số, chứng minh giả thiết biến đổi $\ln(1+y)$ kết hợp chuẩn hóa biến số đã giải phóng sức mạnh của OLS.
-   * Trên Bộ 2 (Indian Urban), mô hình đạt **$R^2 = 0.7261$**, $\text{RMSLE} = 0.3154$, $\text{MAPE} = 25.97\%$. Mức sai số cao hơn ở Bộ 2 phản ánh thị trường Ấn Độ có mức độ phương sai địa phương và phân khúc bất động sản phức tạp hơn nhiều so với hạt King County.
+1. **Hiệu năng ấn tượng của mô hình tuyến tính có biến đổi Log (đối chứng Không Log vs Có Log):**
+   * Thực nghiệm đối chứng trực tiếp trên cùng mô hình Ridge (chi tiết tại `results/improvements_log_ablation.csv`) cho thấy nếu huấn luyện trên thang giá gốc (không biến đổi log), King County chỉ đạt $R^2 = 0.8129$ ($\text{MAPE} = 20.30\%$, phát sinh **16 dự đoán giá âm**), còn Indian Urban chỉ đạt $R^2 = 0.6337$ ($\text{MAPE} = 60.93\%$, phát sinh **1,521 dự đoán giá âm**).
+   * Khi áp dụng phép biến đổi $\ln(1+y)$, trên Bộ 1 (King County) nhóm mô hình tuyến tính nhảy vọt lên **$R^2 = 0.8717$**, **$\text{RMSLE} = 0.1855$**, **$\text{MAPE} = 13.84\%$**; trên Bộ 2 (Indian Urban) tăng lên **$R^2 = 0.7261$**, $\text{RMSLE} = 0.3154$, $\text{MAPE} = 25.97\%$, đồng thời triệt tiêu $100\%$ dự đoán giá âm.
 2. **Sự tương đồng giữa OLS, Ridge và Lasso:**
    * Do kích thước mẫu dữ liệu huấn luyện rất lớn ($N = 17,291$ ở Bộ 1 và $N = 63,973$ ở Bộ 2) trong khi số lượng đặc trưng tương đối khiêm tốn ($p < 100$), thông tin thống kê từ dữ liệu lấn át thành phần phạt điều quy, khiến giá trị $\alpha^*$ tối ưu tìm được khá nhỏ ($\alpha \approx 10^{-2}$ đến $10^{-4}$). Do đó, hiệu năng dự đoán giữa OLS, Ridge và Lasso là gần như tương đương nhau.
    * Tuy nhiên, **Lasso mang lại giá trị giải thích vượt trội** khi tinh giản bớt các đặc trưng đa cộng tuyến (như triệt tiêu `sqft_basement`) mà không làm suy giảm độ chính xác của mô hình.

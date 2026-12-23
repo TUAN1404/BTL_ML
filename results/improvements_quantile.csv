@@ -1,0 +1,3 @@
+Dataset,Target Coverage (%),Empirical Coverage (%),Median R2,Median RMSLE,Mean Interval Width,Relative Width (% of Median),Training Time (s)
+King County (USD),80.0,72.95,0.91,0.1654,186259.06,33.0,30.53
+Indian Urban (Lakhs),80.0,77.64,0.7582,0.2954,88.73,66.17,17.98

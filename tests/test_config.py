@@ -165,13 +165,21 @@ class TestConfigDataTypes:
 
         # CAT
         for col in CAT_D2:
-            assert train[col].dtype == object or isinstance(train[col].dtype, pd.CategoricalDtype), (
+            assert (
+                pd.api.types.is_string_dtype(train[col])
+                or train[col].dtype == object
+                or isinstance(train[col].dtype, pd.CategoricalDtype)
+            ), (
                 f"[TRUNG BÌNH] Cột CAT '{col}' trong d2_train không phải kiểu phân loại chuỗi (dtype={train[col].dtype})"
             )
 
         # ORD
         for col in ORD_D2.keys():
-            assert train[col].dtype == object or isinstance(train[col].dtype, pd.CategoricalDtype), (
+            assert (
+                pd.api.types.is_string_dtype(train[col])
+                or train[col].dtype == object
+                or isinstance(train[col].dtype, pd.CategoricalDtype)
+            ), (
                 f"[TRUNG BÌNH] Cột ORD '{col}' trong d2_train không phải kiểu phân loại chuỗi (dtype={train[col].dtype})"
             )
 
